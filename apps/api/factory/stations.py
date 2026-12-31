@@ -572,7 +572,14 @@ def s10_synthesizer(s: State, em: Emitter) -> str:
         return str(s["research"]["reason"])
     for comp, source in zip(comps, reviewed, strict=True):
         if "feature_evidence" in source:
-            comp["quotes"] = {k: v["quote"] for k, v in source["feature_evidence"].items() if k in comp["features"]}
+            
+            # Several labels can match the same full source line. Send it once per product.
+            labels_by_quote: dict[str, list[str]] = {}
+            for label, record in source["feature_evidence"].items():
+                if label in comp["features"]:
+                    labels_by_quote.setdefault(record["quote"], []).append(label)
+            comp["quotes"] = [{"quote": quote, "labels": labels} for quote, labels in labels_by_quote.items()]
+
     out = ask(s, "synthesizer", schemas.SynthesisOut, {"competitors": comps, "language": s["meta"]["language"]})
     supported = {c["name"]: set(c["features"]) for c in comps}
     matrix = [
