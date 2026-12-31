@@ -1,0 +1,44 @@
+# Isolated candidate. Supply a URL-encoded password in DATABASE_URL separately.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?staging secret required}
+      POSTGRES_USER: factory
+      POSTGRES_DB: factory
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d factory"]
+      interval: 5s
+      retries: 20
+  api:
+    build: {context: ., dockerfile: apps/api/Dockerfile}
+    env_file: ${STAGING_ENV:?private staging env file outside build context required}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?postgresql+psycopg URL required}
+      WEB_ORIGIN: ${ORIGIN:?HTTPS origin required}
+      JUDGE_MODE: "true"
+      LLM_MODE: live
+      BROWSER_ENABLED: "false"
+      ARTIFACT_DIR: /app/data/artifacts
+    volumes: ["artifacts:/app/data"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${ORIGIN:?HTTPS origin required}
+        NEXT_PUBLIC_JUDGE_MODE: "true"
+  proxy:
+    image: caddy:2-alpine
+    ports: ["443:443"]
+    environment:
+      ORIGIN: ${ORIGIN:?HTTPS origin required}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "tls:/data"]
+    depends_on: [api, web]
+volumes:
+  pg:
+  artifacts:
+  tls:

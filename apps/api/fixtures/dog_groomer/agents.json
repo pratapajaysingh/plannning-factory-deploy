@@ -1,0 +1,91 @@
+{
+  "intake": { "language": "en", "project_type": "mobile_app", "category": "on-demand dog grooming booking app", "confidence": 0.86 },
+  "extractor": {
+    "requirements": [
+      { "text": "An app where people can book a dog groomer on demand, similar to how Uber works", "quote": "We need an app like Uber for dog groomers.", "category": "feature" },
+      { "text": "Launch as early as possible", "quote": "Launch soon.", "category": "constraint" },
+      { "text": "Keep the cost low", "quote": "Not too expensive.", "category": "constraint" },
+      { "text": "Dog owners see the price before they book", "quote": null, "category": "feature" },
+      { "text": "Groomers can accept or decline a booking", "quote": null, "category": "feature" }
+    ],
+    "glossary": [
+      { "term": "Groomer", "definition": "A professional who washes and trims dogs and takes bookings in the app.", "avoid": ["stylist", "vendor"] },
+      { "term": "Dog owner", "definition": "The person who books and pays for a grooming visit.", "avoid": ["end user", "consumer"] },
+      { "term": "Booking", "definition": "One confirmed grooming visit at an agreed time.", "avoid": ["gig"] }
+    ]
+  },
+  "gap_extra": [
+    { "title": "Early launch and a two-sided app", "kind": "conflicting", "why": "\"Launch soon\" pulls against building full apps for both dog owners and groomers.", "blocking": false, "impact": 3, "area": "scope", "ask": "If time runs short, which part can wait for a later release?", "recommend": "Give groomers a simple booking list first and a full app later." }
+  ],
+  "griller": {
+    "users": { "text": "Who do we build for first: dog owners or groomers?", "why": "It decides which half of the product gets the polished screens.", "recommended": "Dog owners first, with a simple booking list for groomers.", "evidence": "The request compares the app to Uber, where the person booking comes first.", "options": ["Dog owners first", "Groomers first", "Both equally"], "unlocks": ["service_model", "scope"] },
+    "service_model": { "text": "Where does the grooming happen?", "why": "It changes the booking flow, the map and what groomers need.", "recommended": "At the dog owner's home.", "evidence": "\"Like Uber\" suggests the service comes to the customer.", "options": ["At the dog owner's home", "At the groomer's salon", "Both"], "depends_on": ["users"], "unlocks": ["payments", "region", "trust"] },
+    "payments": { "text": "How do dog owners pay, and what do you earn from each booking?", "why": "Payment affects the budget, the legal setup and the launch date.", "recommended": "Card payment in the app with a 15% commission.", "evidence": "Common practice for booking apps. The request does not mention it.", "options": ["Card in the app, with a commission", "Card in the app, no commission", "Pay the groomer directly"], "depends_on": ["service_model"],
+      "variants": [
+        { "area": "service_model", "contains": "home", "text": "Groomers travel to the home. Is the travel cost part of the price, or added on top?", "recommended": "One total price that includes travel, paid by card in the app.", "evidence": "You said grooming happens at the owner's home, so travel time costs groomers money.", "options": ["One price with travel included", "Travel added on top", "Pay the groomer directly"] },
+        { "area": "service_model", "contains": "salon", "text": "Owners visit a salon. Do they pay in the app or at the counter?", "recommended": "A deposit in the app and the rest at the salon.", "evidence": "You said grooming happens at the salon, so a no-show costs the salon a slot.", "options": ["Deposit in the app", "Full price in the app", "Pay at the salon"] }
+      ] },
+    "region": { "text": "Which area do we launch in first?", "why": "Too few groomers near each owner makes the app feel empty.", "recommended": "One city.", "evidence": "Booking apps need enough providers close to each customer.", "options": ["One city", "Several cities", "The whole country"], "depends_on": ["service_model"],
+      "variants": [ { "area": "service_model", "contains": "home", "text": "How far should a groomer travel, and which city do we start in?", "recommended": "One city, with a 10 km limit per groomer.", "evidence": "You said groomers travel to the home, so distance decides how many visits fit in a day.", "options": ["One city, 10 km limit", "One city, no limit", "Several cities"] } ] },
+    "trust": { "text": "How do we check groomers before they take bookings?", "why": "A bad first visit is hard to recover from.", "recommended": "Your team approves each groomer by hand at first.", "evidence": "A small first release does not need an automatic check.", "options": ["Our team approves each one", "Automatic ID check", "No check at first"], "depends_on": ["service_model"] },
+    "platform": { "text": "Do we need both iPhone and Android on day one?", "why": "Two separate apps cost more than one shared codebase.", "recommended": "Both, from one shared codebase.", "evidence": "The request says \"not too expensive\".", "options": ["Both", "iPhone first", "Android first"] },
+    "budget": { "text": "What does \"not too expensive\" mean as a number?", "why": "The budget decides how much fits in the first release.", "recommended": "Ask the client for a range.", "evidence": "Only the client can answer this.", "options": ["Under $25,000", "$25,000 to $60,000", "More than $60,000"] },
+    "deadline": { "text": "What date does \"soon\" mean?", "why": "The date decides what has to wait for a second release.", "recommended": "Ask the client for a date.", "evidence": "Only the client can answer this.", "options": ["Within 3 months", "Within 6 months", "No fixed date"] },
+    "scope": { "text": "If time runs short, which part can wait?", "why": "An early launch pulls against building two full apps.", "recommended": "Groomers get a simple booking list first and a full app later.", "evidence": "The request asks for an early launch and a low cost.", "options": ["The full groomer app", "Online payment", "Nothing can wait"], "depends_on": ["users"] }
+  },
+  "query_planner": { "queries": ["on-demand dog grooming booking app", "mobile dog grooming service app features", "dog grooming app user reviews complaints"] },
+  "abstractor": {
+    "needs": [
+      { "id": "N1", "need": "Certainty about the final cost", "job": "When I book, I want to know the full cost, so I can decide without worry." },
+      { "id": "N2", "need": "Confidence that my dog will be handled well", "job": "When a stranger grooms my dog, I want them to know its habits, so I can relax." },
+      { "id": "N3", "need": "Predictable time", "job": "When I wait for a visit, I want a short window, so I can plan my day." },
+      { "id": "N4", "need": "A steady working day for groomers", "job": "When I plan my route, I want visits close together, so I can earn more and drive less." }
+    ],
+    "pain_points": ["Final price differs from the quote", "Long arrival windows", "A different groomer every time"]
+  },
+  "ideator": {
+    "hero_title": "Same groomer promise",
+    "ideas": [
+      { "title": "Same groomer promise", "description": "After a good first visit, the dog and groomer are paired and future visits go to that person by default.", "bucket": "differentiate", "basis": "pain", "link": "A different groomer every time" },
+      { "title": "Dog temperament card", "description": "Owners note what scares or calms their dog, and the groomer reads it before knocking.", "bucket": "differentiate", "basis": "need", "link": "N2" },
+      { "title": "Locked price", "description": "The amount agreed at booking cannot rise unless the owner approves an extra.", "bucket": "improve", "basis": "need", "link": "N1" },
+      { "title": "Neighborhood days", "description": "Owners on nearby streets share a grooming day, which cuts driving and lowers the cost for everyone.", "bucket": "differentiate", "basis": "analogy", "link": "Shared delivery routes" },
+      { "title": "Star ratings after each visit", "description": "Owners leave a short rating once the visit is done.", "bucket": "adopt", "basis": "need", "link": "N2" },
+      { "title": "Surge pricing", "description": "Raising prices at busy times would break trust in a fixed cost, so leave it out.", "bucket": "avoid", "basis": "pain", "link": "Final price differs from the quote" }
+    ],
+    "design_directions": [
+      { "name": "Warm towel", "mood": "Soft, calm and homely", "palette": ["#B5533C", "#F6E7D8", "#5B3A29", "#8FA98F"] },
+      { "name": "Clean tile", "mood": "Fresh, simple and hygienic", "palette": ["#0B7A75", "#F4F1EA", "#19323C", "#E0A458"] },
+      { "name": "Park bench", "mood": "Outdoorsy and friendly", "palette": ["#6B7F2A", "#FBF6E6", "#33401A", "#C8553D"] }
+    ]
+  },
+  "ideator_clone": { "title": "Live van map", "description": "Track the van on a live map", "bucket": "adopt", "basis": "need", "link": "N3" },
+  "critic": {
+    "Same groomer promise": [5, 2, 5, "MVP", "Cheap to build and answers the clearest complaint."],
+    "Dog temperament card": [4, 1, 5, "MVP", "A short form with a high effect on trust."],
+    "Locked price": [4, 2, 5, "MVP", "Supports the low-cost promise in the request."],
+    "Neighborhood days": [4, 4, 3, "Future", "Needs many owners in one area first."],
+    "Star ratings after each visit": [3, 2, 4, "v2", "Useful once there are enough visits."],
+    "Surge pricing": [1, 3, 1, "Cut", "Works against a predictable price."]
+  },
+  "writer": {
+    "summary": "The client wants an app where dog owners can book a groomer on demand. The first release should be small enough to launch early and keep costs low.",
+    "goal": "Let a dog owner go from opening the app to a confirmed booking in a few steps."
+  },
+  "prd_composer": {
+    "problem": "Dog owners need a simple way to find and book a groomer, and groomers need a simple way to receive those bookings.",
+    "goals": ["A dog owner can book and confirm a grooming visit without a phone call", "Groomers can manage their bookings in one place", "The first release stays small enough for the agreed date and budget"],
+    "users": ["Dog owner: books and pays for a visit", "Groomer: accepts bookings and does the work", "Operations team: approves groomers and handles problems"],
+    "metrics": ["Share of started bookings that end in a confirmed visit", "Time from request to groomer confirmation", "Share of dog owners who book a second visit"]
+  },
+  "slicer": [
+    { "title": "Request a groomer and see one confirmed booking", "goal": "Prove the whole path with one service, one groomer and one time.", "layers": ["ui", "api", "data"], "areas": ["core", "constraint"], "tracer": true, "acceptance": ["Given a dog owner on the home screen, when they request a visit, then they see a confirmed booking with a time."], "excludes": ["Payment", "Choosing a groomer"] },
+    { "title": "Choose a groomer from a short list", "goal": "Owners compare groomers and pick one.", "layers": ["ui", "api", "data"], "areas": ["core"], "acceptance": ["Given three available groomers, when the owner picks one, then the booking goes to that groomer."], "excludes": ["Ratings"] },
+    { "title": "Groomer accepts or declines a booking", "goal": "Groomers stay in control of their day.", "layers": ["ui", "api", "data"], "areas": ["users", "scope", "groomers can accept"], "fallback_core": true, "acceptance": ["Given a new request, when the groomer declines it, then the owner is asked to choose someone else."], "excludes": ["Route planning"] },
+    { "title": "See the full price before booking", "goal": "No surprise at the end of the visit.", "layers": ["ui", "api", "data"], "areas": ["see the price"], "fallback_core": true, "acceptance": ["Given a chosen service, when the owner reviews the booking, then the total price is shown before they confirm."], "excludes": ["Discounts"] },
+    { "title": "Pay for a booking", "goal": "Payment follows the agreed model.", "layers": ["ui", "api", "integration"], "areas": ["payments"], "mode": "needs_human", "acceptance": ["Given a confirmed booking, when the payment succeeds, then the owner gets a receipt.", "Given a failed payment, when the owner returns, then the booking is kept and they can try again."], "excludes": ["Refund automation"] },
+    { "title": "Match visits to the right place", "goal": "Bookings respect where the service happens and the launch area.", "layers": ["ui", "api", "data"], "areas": ["service_model", "region"], "acceptance": ["Given an address outside the launch area, when the owner enters it, then they see that the service is not available there yet."], "excludes": ["Route optimization"] },
+    { "title": "Approve a groomer before their first booking", "goal": "Only checked groomers appear to owners.", "layers": ["ui", "api", "data"], "areas": ["trust"], "mode": "needs_human", "acceptance": ["Given a new groomer, when the team approves them, then they appear in the list."], "excludes": ["Automatic checks"] },
+    { "title": "Install and book on the agreed phones", "goal": "The same booking path works on every supported phone.", "layers": ["ui", "ops"], "areas": ["platform"], "acceptance": ["Given a supported phone, when the app is installed, then a booking can be completed."], "excludes": ["Tablet layout"] }
+  ]
+}

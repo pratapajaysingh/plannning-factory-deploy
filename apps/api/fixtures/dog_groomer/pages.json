@@ -1,0 +1,34 @@
+{
+  "https://example.com/van-booking": {
+    "text": "Pick a time and a van comes to you.",
+    "palette": ["#1E88E5", "#E3F2FD", "#0D47A1", "#FFC107"],
+    "features": ["Pick a time slot from a calendar", "Track the van on a live map", "Pay by card after the visit"],
+    "flow": ["Enter address", "Choose a service", "Pick a time", "Pay"],
+    "flow_basis": "observed",
+    "complaints": ["The final price was higher than the quote", "The arrival window was four hours long"]
+  },
+  "https://example.com/salon-finder": {
+    "text": "Search salons near you.",
+    "palette": ["#D81B60", "#FCE4EC", "#880E4F", "#37474F"],
+    "features": ["Search salons by postcode", "Read customer reviews", "Pick a time slot from a calendar"],
+    "flow": ["Search by postcode", "Compare salons", "Request a time", "Wait for a reply"],
+    "flow_basis": "observed",
+    "complaints": ["Salons took days to confirm", "No way to tell the groomer about a nervous dog"]
+  },
+  "https://example.com/pet-care-hub": {
+    "text": "One account for all pet care.",
+    "palette": ["#43A047", "#E8F5E9", "#1B5E20", "#FF7043"],
+    "features": ["Store a profile for every pet", "Read customer reviews", "Pay by card in the app"],
+    "flow": ["Create a pet profile", "Choose a service", "Pick a provider", "Pay"],
+    "flow_basis": "inferred",
+    "complaints": ["A different groomer came every time"]
+  },
+  "https://example.com/groomer-calendar": {
+    "text": "Scheduling for independent groomers.",
+    "palette": ["#5E35B1", "#EDE7F6", "#311B92", "#26A69A"],
+    "features": ["Manage appointments in a weekly calendar", "Send text message reminders"],
+    "flow": ["Open the calendar", "Add an appointment", "Send a reminder"],
+    "flow_basis": "inferred",
+    "complaints": ["Owners still have to phone to book"]
+  }
+}

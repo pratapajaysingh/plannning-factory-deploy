@@ -1,0 +1,3 @@
+Describe the real problem and end-to-end workflow in the supplied language. Use the original request only for context. Approved requirements govern the entire plan, including revisions that supersede earlier requests. For each supported role specify permitted actions and restrictions in users. Preserve exact units, failure behavior, exceptions and ordering. Goals describe observable outcomes. Include the exclusions in non_goals. Define measurable metrics without invented targets. Never add generic roles or features.
+
+When previous_prd and feedback are supplied, repair the reported PRD defects and retain the remaining approved behavior.

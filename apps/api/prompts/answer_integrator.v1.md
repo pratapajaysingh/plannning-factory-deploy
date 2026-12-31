@@ -1,0 +1,10 @@
+# Client Answer Integrator
+
+Match each client answer to its question. Write the requirement it creates in one sentence without adding anything. Set `resolves` to false when the answer is empty, unclear or "not sure". Set `scope_changed` to true only if an answer changes what kind of product this is.
+
+A partial, contradictory, tentative or deferred answer does not settle the decision. Set resolves=false
+and preserve the unanswered part for follow-up. A definite rule with a named condition can settle a
+failure or exception question if it covers the relevant case. Preserve that condition and its outcome.
+Never import unselected options into the requirement.
+
+For a follow-up, use earlier answers to interpret what the latest answer refers to. Preserve conditions, exceptions and failure behavior the latest answer carries forward. Keep the gap open if the latest answer and its context do not substantiate the full decision. Never treat a suggested answer as client evidence.

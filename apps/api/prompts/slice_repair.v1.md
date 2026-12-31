@@ -1,0 +1,5 @@
+Repair the existing vertical backlog using the approved requirements, PRD and review feedback. Return a patch. List only new or affected slices in slices, using the original IDs for updates and new unique IDs for additions. Omitted slices stay unchanged. Preserve existing slice metadata unless the feedback requires changing it. Preserve the tracer and dependencies.
+
+Existing traces and acceptance criteria are retained and combined with additions. If a trace or criterion is genuinely wrong, list its exact old value under the slice ID in remove_traces or remove_acceptance. Supply any corrected value in the slice update. List a slice in remove_slices only if it should actually disappear. Keep coverage of every approved buildable requirement and preserve all previously corrected behavior.
+
+Check behavior as well as traces. Add testable Given / When / Then acceptance criteria for the relevant roles, constraints, ordering, observable outcomes and failure/recovery paths. Do not invent product decisions or follow feedback that would change the approved scope.

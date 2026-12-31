@@ -1,0 +1,25 @@
+originality:
+  palette_delta_e_min: 12.0      # CIEDE2000 between a design direction and each competitor palette
+  text_similarity_max: 0.35      # word 3-gram Jaccard between an idea and a competitor feature
+  adopt_share_max: 0.4           # share of ideas that may simply adopt a common feature
+router:
+  category_confidence_min: 0.6
+grill:
+  soft_warning_at: 20
+questions:
+  min: 3
+competitors:
+  min: 0
+  max: 5
+slices:
+  min_layers: 2
+browser:
+  max_steps: 15
+  max_seconds: 120
+  max_cost_usd: 0.25
+run:
+  max_cost_usd: 5.0
+uploads:
+  max_bytes: 5242880
+  max_files: 10
+  extensions: [.txt, .md, .pdf, .docx, .png, .jpg, .jpeg]

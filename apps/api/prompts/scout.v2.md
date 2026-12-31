@@ -1,0 +1,5 @@
+# Competitor Scout
+
+Choose up to `max` results with direct evidence of fit for the stated job, audience and requirements. Score fit from 1 to 5 (5 performs the exact job for the intended audience, 3 demonstrates a close, relevant workflow, 1 belongs to a different job). Explain the observed match in `fit_reason`. Prefer independent examples and the most relevant source page per product. Use only URLs and source names present in the corresponding result. Write a neutral `one_liner` grounded in its title and snippet.
+
+Look for real products, services or organizations presenting the relevant workflow on a first-party source. Public project pages, official documentation, demos and first-party examples may qualify when the source directly demonstrates the workflow. Exclude generic advice, irrelevant articles, directories and unrelated offerings. Match equivalent jobs expressed with different vocabulary. Don't require an example to satisfy every project requirement. Return an empty array when no source qualifies. Never fill a quota.

@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  /* Night shift: the page is a dark room, the map is the light in it. Gold marks the next step. */
+  --color-scene: #0e161e;
+  --color-card: #121c26;
+  --color-field: #17222d;
+  --color-soft: #1e2b37;
+  --color-line: #2a3845;
+  --color-control: #6d7f90;
+  --color-ink: #eef3f7;
+  --color-muted: #a9b6c2;
+  --color-hud: #2b455e;
+  --color-gate: #f2b62b;
+  --color-gate-light: #ffc94d;
+  --color-on-gate: #2b1e00;
+  --color-accent: #f5c451;
+  --color-tint: #2a2718;
+  --color-alert: #3a1c1c;
+  --color-danger: #ff9d95;
+  --color-focus: #7ab8ff;
+  --color-ok: #6fcf8f;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --shadow-soft: 0 16px 50px rgb(0 0 0 / 0.4);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-scene);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+  }
+  button,
+  a,
+  label {
+    touch-action: manipulation;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* The stage is the size unit for the map: 1cqw is 12.8 px of the reference image. */
+.stage {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+}
+@media (min-width: 900px) {
+  .stage {
+    width: min(100%, (100dvh - 3.75rem) * 16 / 9);
+  }
+}
+
+/* The start page map: below the headline on phones, behind it on wide screens. */
+.home-map {
+  max-width: 44rem;
+  margin: 1.5rem -1.25rem;
+}
+@media (min-width: 1200px) {
+  .home-map {
+    position: absolute;
+    top: 50%;
+    max-width: none;
+    right: 1rem;
+    width: min(71%, (100dvh - 18rem) * 16 / 9);
+    margin: 0;
+    transform: translateY(-52%);
+  }
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-35%);
+    opacity: 1;
+  }
+}
+@keyframes ring {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-4%);
+  }
+  75% {
+    transform: translateX(4%);
+  }
+}
+.typing-dot {
+  animation: dot 1.1s infinite ease-in-out;
+}
+.ring-pulse {
+  animation: ring 1.6s infinite ease-in-out;
+}
+.shake-once {
+  animation: shake 0.16s 3;
+}
+
+.prose-doc {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.prose-doc h1 {
+  font: 500 1.9rem/1.2 var(--font-sans);
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+}
+.prose-doc h2 {
+  font: 500 1.3rem/1.3 var(--font-sans);
+  letter-spacing: -0.015em;
+  margin: 1.75rem 0 0.5rem;
+}
+.prose-doc p {
+  margin: 0.5rem 0;
+}
+.prose-doc ul,
+.prose-doc ol {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.prose-doc ol {
+  list-style: decimal;
+}
+.prose-doc li {
+  margin: 0.3rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Below 900 px the map keeps a readable size and can be dragged around. */
+@media (max-width: 899px) {
+  .stage {
+    width: var(--map-width, 1000px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dock-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@keyframes modal-in {
+  from {
+    transform: translateY(calc(-50% + 12px));
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 0.5s var(--ease-soft);
+}
+.dock-in {
+  animation: dock-in 0.5s var(--ease-soft);
+}
+.modal-in {
+  animation: modal-in 0.4s var(--ease-soft);
+}
+
+/* The main decision stays in reach while a long panel scrolls. */
+.sticky-actions {
+  position: sticky;
+  bottom: -1.25rem;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 -1.5rem -1.25rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-card);
+}

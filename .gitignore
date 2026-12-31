@@ -1,0 +1,261 @@
+
+# ============================================================
+# PLANNING FACTORY — ROOT .gitignore
+# ============================================================
+
+# ------------------------------------------------------------
+# Environment variables and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+credentials.json
+service-account*.json
+.netrc
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.python_history
+pip-log.txt
+
+# Python virtual environments
+/.tools/
+.venv/
+venv/
+env/
+ENV/
+.venv-*/
+virtualenv/
+
+# Python tooling and caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.pytype/
+.hypothesis/
+.tox/
+.nox/
+.uv-cache/
+.cache/
+
+# Python coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+*.py,cover
+
+# ------------------------------------------------------------
+# Node.js / pnpm
+# ------------------------------------------------------------
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/cache/
+.yarn/unplugged/
+.pnp.*
+.npmrc.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------------------------------------
+# Next.js / React / Turbopack
+# ------------------------------------------------------------
+.next/
+/apps/web/.next-e2e/
+out/
+.turbo/
+.vercel/
+.swc/
+.parcel-cache/
+*.tsbuildinfo
+next-env.d.ts
+
+# ------------------------------------------------------------
+# Testing and Playwright
+# ------------------------------------------------------------
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+test-results/
+blob-report/
+coverage/
+.nyc_output/
+allure-results/
+allure-report/
+
+# ------------------------------------------------------------
+# Local databases and runtime state
+# ------------------------------------------------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+dump.rdb
+appendonly.aof
+postgres-data/
+redis-data/
+
+# ------------------------------------------------------------
+# Planning Factory generated outputs
+# ------------------------------------------------------------
+docs/live_outputs/*
+!docs/live_outputs/.gitkeep
+!docs/live_outputs/README.md
+
+/data/artifacts/
+/data/e2e/
+/data/controlled-*.jsonl
+/factory-results/
+
+/runtime/
+/runs/
+/outputs/
+/artifacts/
+/logs/
+/tmp/
+/temp/
+
+/apps/api/runtime/
+/apps/api/runs/
+/apps/api/outputs/
+/apps/api/artifacts/
+/apps/api/logs/
+/apps/api/tmp/
+
+# ------------------------------------------------------------
+# LLM and agent runtime caches
+# ------------------------------------------------------------
+.litellm/
+.litellm_cache/
+.llm_cache/
+.agent_cache/
+.browser_cache/
+.browser_profiles/
+browser_profiles/
+browser-data/
+chromium-data/
+
+# ------------------------------------------------------------
+# Benchmark and profiling outputs
+# ------------------------------------------------------------
+*.log
+*.log.*
+*.prof
+*.profraw
+*.pstats
+*.pid
+*.pid.lock
+*.trace
+*.heapprofile
+nohup.out
+benchmark.log
+profile-results/
+
+# ------------------------------------------------------------
+# AI coding tools — local state only
+# ------------------------------------------------------------
+.codex/auth.json
+.codex/history.jsonl
+.codex/sessions/
+.codex/log/
+.claude/settings.local.json
+.cursor/cache/
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v*/
+
+# ------------------------------------------------------------
+# IDEs and editors
+# ------------------------------------------------------------
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+*.swp
+*.swo
+*.swn
+*~
+*.bak
+*.orig
+*.rej
+.history/
+
+# ------------------------------------------------------------
+# Operating system files
+# ------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+.Trash-*
+.directory
+.fuse_hidden*
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------
+# Temporary downloads and archives
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.part
+*.crdownload
+*.download
+
+# ------------------------------------------------------------
+# Preserve important project files
+# ------------------------------------------------------------
+!uv.lock
+!pnpm-lock.yaml
+!package-lock.json
+!yarn.lock
+!poetry.lock
+
+!pyproject.toml
+!package.json
+!Makefile
+!Dockerfile
+!docker-compose.yml
+!docker-compose.yaml
+
+!AGENTS.md
+!HANDOFF.md
+!CLAUDE.md
+!plan.md
+!README.md
+!.gitkeep

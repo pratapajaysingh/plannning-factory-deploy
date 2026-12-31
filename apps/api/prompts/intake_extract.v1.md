@@ -1,0 +1,3 @@
+Classify and extract in one reading. Return a two-letter language, project_type, neutral category without client names, and confidence from 0 to 1. Use generic and low confidence for an unfamiliar workflow.
+
+List each distinct requirement once. Preserve actor, action, preconditions, exceptions, units, exact numbers, negative constraints and source order. Keep both sides of conflicts separate. Classify each as feature, constraint or quality. For each quote copy the shortest sufficient contiguous passage verbatim. Use null for an implication. Never elevate a suggestion to a requirement. Define only terms supported by the request. Leave the glossary empty if none need definition.

@@ -1,0 +1,6 @@
+[
+  { "name": "Sample product A: van booking", "url": "https://example.com/van-booking", "snippet": "Book a grooming van that comes to your street." },
+  { "name": "Sample product B: salon finder", "url": "https://example.com/salon-finder", "snippet": "Compare local salons and request an appointment." },
+  { "name": "Sample product C: pet care hub", "url": "https://example.com/pet-care-hub", "snippet": "Walking, sitting and grooming in one account." },
+  { "name": "Sample product D: groomer calendar", "url": "https://example.com/groomer-calendar", "snippet": "Scheduling software for independent groomers." }
+]

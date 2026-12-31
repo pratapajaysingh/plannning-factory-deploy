@@ -1,0 +1,251 @@
+# The 24-station registry. Names, rooms and tiers are read by both the API and the web app.
+rooms:
+  mailroom: { name: Mailroom, color: "#3F6EB5", phase: 1 }
+  grill: { name: Grill Room, color: "#2A9D8F", phase: 2 }
+  lobby: { name: Lobby, color: "#C9945A", phase: 0 }
+  research: { name: Research Lab, color: "#7B5EA7", phase: 3 }
+  ideas: { name: Idea Studio, color: "#F39C34", phase: 4 }
+  writing: { name: Writing Room, color: "#6BAA4F", phase: 5 }
+  client: { name: Client Lounge, color: "#F2C230", phase: 6 }
+  dev: { name: Dev Handoff Bay, color: "#D9534F", phase: 7 }
+
+stations:
+  - id: 1
+    name: Intake & Normalize
+    game_name: Intake
+    room: mailroom
+    kind: CODE+LLM
+    tier: cheap
+    prompt: intake
+    description: Reads the pasted request and any uploaded files, cleans the text, and works out the language and the type of project.
+    inputs: [source]
+    outputs: [source, meta]
+  - id: 2
+    name: Requirement Extractor
+    game_name: Extractor
+    room: mailroom
+    kind: LLM
+    tier: strong
+    prompt: extractor
+    description: Pulls out each requirement with the exact words the client used, then builds a glossary and a map back to the source text.
+    inputs: [source]
+    outputs: [requirements, glossary, source]
+    substeps: [{ id: 2b, name: Glossary & Source Map }]
+  - id: 3
+    name: Gap & Conflict Analyst
+    game_name: Gap Analyst
+    room: grill
+    kind: LLM
+    tier: strong
+    prompt: gap_analyst
+    description: Compares the request with a checklist for this kind of project and lists what is missing, vague or contradictory.
+    inputs: [requirements, glossary]
+    outputs: [gaps, conflicts]
+  - id: 4
+    name: PM Grill Mode
+    game_name: Griller
+    room: grill
+    kind: LLM+HUMAN
+    tier: strong
+    prompt: griller
+    description: Asks you one question at a time, most important first, and suggests an answer you can accept or change.
+    inputs: [gaps, requirements]
+    outputs: [grill]
+  - id: 5
+    name: Answer Integrator + Gap Refresh
+    game_name: Integrator
+    room: grill
+    kind: LLM
+    tier: mid
+    prompt: integrator
+    description: Turns your answers into items marked as confirmed by you, not by the client, and closes the gaps they settle.
+    inputs: [grill, gaps]
+    outputs: [requirements, gaps]
+  - id: 6
+    name: Clarity & Research Router
+    game_name: Router
+    room: lobby
+    kind: CODE
+    tier: none
+    description: Decides with fixed rules whether market research is allowed and useful for this run.
+    inputs: [meta]
+    outputs: [research]
+  - id: 7
+    name: Query Planner + Sanitizer
+    game_name: Sanitizer
+    room: research
+    kind: LLM+CODE
+    tier: cheap
+    prompt: query_planner
+    description: Writes generic search queries, then strips client names, contact details and secrets before anything leaves the building.
+    inputs: [meta, requirements]
+    outputs: [research]
+  - id: 8
+    name: Competitor Discovery
+    game_name: Scout
+    room: research
+    kind: TOOL
+    tier: cheap
+    prompt: scout
+    description: Searches for similar products and ranks the candidates for you to approve.
+    inputs: [research]
+    outputs: [research]
+  - id: 9
+    name: Research Explorer
+    game_name: Explorer
+    room: research
+    kind: TOOL+LLM
+    tier: vision
+    prompt: explorer
+    description: Studies every approved competitor in parallel and records features, flows, design values and complaints with evidence links.
+    inputs: [research]
+    outputs: [research]
+  - id: 10
+    name: Research Synthesizer
+    game_name: Synthesizer
+    room: research
+    kind: LLM
+    tier: strong
+    prompt: synthesizer
+    description: Combines the findings into a comparison table, a list of standard features and a typical user flow.
+    inputs: [research]
+    outputs: [research]
+  - id: 11
+    name: Pattern Abstractor
+    game_name: Abstractor
+    room: ideas
+    kind: LLM
+    tier: strong
+    prompt: abstractor
+    description: Steps back from individual features to the needs behind them, so ideas start from problems and not from copies.
+    inputs: [research]
+    outputs: [innovation]
+  - id: 12
+    name: Opportunity & Design Ideator
+    game_name: Ideator
+    room: ideas
+    kind: LLM
+    tier: strong
+    prompt: ideator
+    description: Proposes ideas to adopt, improve, differentiate or avoid, plus three design directions.
+    inputs: [innovation, research]
+    outputs: [innovation]
+  - id: 13
+    name: Feasibility & Fit Critic
+    game_name: Critic
+    room: ideas
+    kind: LLM
+    tier: strong
+    prompt: critic
+    description: Scores each idea for value, effort and fit, then sorts it into MVP, v2, future or cut.
+    inputs: [innovation]
+    outputs: [innovation]
+  - id: 14
+    name: Originality Guard
+    game_name: Originality Guard
+    room: ideas
+    kind: CODE+LLM
+    tier: mid
+    prompt: originality
+    description: Measures color distance, text similarity and the share of adopted ideas, and rejects anything that looks like a copy.
+    inputs: [innovation, research]
+    outputs: [innovation]
+  - id: 15
+    name: Gap Merge & Decision Builder
+    game_name: Merger
+    room: writing
+    kind: LLM
+    tier: mid
+    prompt: merger
+    description: Merges what is still open into a short list of decisions for the client.
+    inputs: [gaps, innovation]
+    outputs: [decisions, gaps]
+  - id: 16
+    name: Client Question Strategist
+    game_name: Question Strategist
+    room: writing
+    kind: LLM
+    tier: strong
+    prompt: question_strategist
+    description: Turns unresolved decisions into questions written in plain language for the client.
+    inputs: [decisions, gaps]
+    outputs: [questions]
+  - id: 17
+    name: Draft Brief Writer
+    game_name: Writer
+    room: writing
+    kind: LLM
+    tier: mid
+    prompt: writer
+    description: Writes the brief, keeping confirmed items, assumptions, open points and ideas in separate sections.
+    inputs: [requirements, gaps, questions, innovation]
+    outputs: [brief]
+  - id: 18
+    name: Programmatic Checks
+    game_name: Checker
+    room: writing
+    kind: CODE
+    tier: none
+    description: Runs fixed checks on the whole package, including that every client quote really appears in the source.
+    inputs: [requirements, questions, brief]
+    outputs: [qa]
+  - id: 19
+    name: Verifier / QA
+    game_name: QA
+    room: writing
+    kind: LLM
+    tier: strong
+    prompt: verifier
+    description: Reviews the brief against the checks and sends it back to the responsible station if something is wrong.
+    inputs: [brief, qa]
+    outputs: [qa]
+  - id: 20
+    name: Client Answer Integrator
+    game_name: Answer Integrator
+    room: client
+    kind: LLM
+    tier: strong
+    prompt: answer_integrator
+    description: Matches each client answer to the question it settles and keeps the exact answer as evidence.
+    inputs: [client_rounds, questions]
+    outputs: [requirements, gaps, innovation]
+  - id: 21
+    name: Reconciliation + Versioning
+    game_name: Archivist
+    room: client
+    kind: CODE+LLM
+    tier: mid
+    prompt: archivist
+    description: Saves a new version of the brief with a change log, then decides whether another client round is needed.
+    inputs: [requirements, gaps]
+    outputs: [brief, changelog]
+  - id: 22
+    name: PRD Composer
+    game_name: PRD Composer
+    room: dev
+    kind: LLM
+    tier: strong
+    prompt: prd_composer
+    description: Writes the product requirements document using only the approved baseline.
+    inputs: [baseline]
+    outputs: [prd]
+  - id: 23
+    name: Vertical-Slice Issue Planner
+    game_name: Slicer
+    room: dev
+    kind: LLM
+    tier: strong
+    prompt: slicer
+    description: Cuts the PRD into small end-to-end issues with acceptance criteria and dependencies.
+    inputs: [baseline, prd]
+    outputs: [slices]
+  - id: 24
+    name: Handoff QA
+    game_name: Handoff QA
+    room: dev
+    kind: CODE+LLM
+    tier: mid
+    prompt: handoff_qa
+    description: Checks that every approved requirement is covered, dependencies make sense and no issue is a single-layer task.
+    inputs: [slices, baseline]
+    outputs: [qa]

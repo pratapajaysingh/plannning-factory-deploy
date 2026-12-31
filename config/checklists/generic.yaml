@@ -1,0 +1,11 @@
+# Each area is something a team must know before building. `keywords` show the request already covers it.
+name: generic
+areas:
+  - { id: users, title: Who will use it, blocking: true, impact: 5, keywords: [users, customers, staff, admin, audience], ask: "Who are the main users, and what does each of them need to do?", recommend: "One main user group first, plus an admin role." }
+  - { id: scope, title: What the first version must do, blocking: true, impact: 5, keywords: [must have, mvp, first version], ask: "Which one job must the first version do well?", recommend: "Pick the single end-to-end task that proves the product is useful." }
+  - { id: budget, title: Budget range, blocking: false, impact: 2, keywords: ["$", "€", "£", "₹"], ask: "What budget range should we plan for?", recommend: "Agree a range now and fix the exact number after the first milestone." }
+  - { id: deadline, title: Launch date, blocking: false, impact: 2, keywords: [january, february, march, april, june, july, august, september, october, november, december, q1, q2, q3, q4], ask: "What date do you need to launch by, and what happens if it slips?", recommend: "Plan a small first release about three months after kickoff." }
+  - { id: platform, title: Platforms, blocking: false, impact: 3, keywords: [ios, android, web, website, desktop], ask: "Where should it run: web, iPhone, Android or a mix?", recommend: "Start with a web app that works well on phones." }
+  - { id: success, title: How success is measured, blocking: false, impact: 3, keywords: [metric, kpi, goal, target], ask: "Which number will tell you this worked?", recommend: "Choose one weekly number the first version should move." }
+  - { id: integrations, title: Existing systems to connect, blocking: false, impact: 2, keywords: [integrate, integration, api, crm, erp], ask: "Which existing systems must it connect to?", recommend: "None in the first version unless a daily task depends on it." }
+  - { id: input_and_platform, title: Input and platform, blocking: true, impact: 4, keywords: [format, json, csv, pdf, upload, import, source], ask: "What input does it process, in which format, and from which tool or platform?", recommend: "JSON or CSV upload via a web app." }

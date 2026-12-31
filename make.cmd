@@ -1,0 +1,3 @@
+@echo off
+rem Windows has no make. This gives you the same commands: make setup, make dev, ...
+python "%~dp0scripts\tasks.py" %*

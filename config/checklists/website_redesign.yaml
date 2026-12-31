@@ -1,0 +1,9 @@
+name: website_redesign
+areas:
+  - { id: goal, title: Main goal of the redesign, blocking: true, impact: 5, keywords: [leads, sales, signups, conversion], ask: "What should visitors do more of after the redesign?", recommend: "Choose one main action, such as sending an enquiry." }
+  - { id: pages, title: Pages in scope, blocking: true, impact: 5, keywords: [homepage, home page, blog, landing], ask: "Which pages are part of this redesign?", recommend: "The home page and the three most visited pages first." }
+  - { id: content, title: Who provides text and photos, blocking: true, impact: 4, keywords: [copy, content, photos], ask: "Who writes the text and supplies the photos?", recommend: "Your team supplies the facts and we edit the text." }
+  - { id: budget, title: Budget range, blocking: false, impact: 2, keywords: ["$", "€", "£", "₹"], ask: "What budget range should we plan for?", recommend: "Agree a range now and fix the exact number after the first milestone." }
+  - { id: deadline, title: Launch date, blocking: false, impact: 2, keywords: [january, february, march, april, june, july, august, september, october, november, december, q1, q2, q3, q4], ask: "What date do you need to launch by?", recommend: "Six to eight weeks after the content is ready." }
+  - { id: cms, title: Who edits the site afterwards, blocking: false, impact: 3, keywords: [cms, wordpress, webflow], ask: "Who will update the site, and how comfortable are they with editing tools?", recommend: "A simple editor that needs no code." }
+  - { id: seo, title: Search rankings to protect, blocking: false, impact: 3, keywords: [seo, google, ranking], ask: "Do current pages bring in search traffic we must protect?", recommend: "Keep existing page addresses, or redirect every one that changes." }

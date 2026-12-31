@@ -1,0 +1,12 @@
+Repair the existing vertical backlog using the approved requirements, PRD and review feedback. Return a patch. List only new or affected slices in slices, using the original IDs for updates and new unique IDs for additions. Omitted slices stay unchanged. Preserve existing slice metadata unless the feedback requires changing it. Keep valid dependencies. The tracer invariant below takes precedence over conflicting feedback.
+
+Existing traces and acceptance criteria are retained and combined with additions. If a trace or criterion is genuinely wrong, list its exact old value under the slice ID in remove_traces or remove_acceptance. Supply any corrected value in the slice update. List a slice in remove_slices only if it should actually disappear. Keep coverage of every approved buildable requirement and preserve all previously corrected behavior.
+
+Check behavior as well as traces. Add testable Given / When / Then acceptance criteria for the relevant roles, constraints, ordering, observable outcomes and failure/recovery paths. Do not invent product decisions or follow feedback that would change the approved scope.
+
+The first stored issue is the only tracer (S0 for numbered IDs), has depends_on=[] and proves one thin path. Every dependency must point backward. If a Given assumes another workflow, replace that prerequisite with explicit seeded fixture data in the Given or choose a smaller path. A fixture proves no production behavior. Trace production setup separately. Never add an edge to the tracer, even if feedback requests one.
+
+For time-sensitive scenarios use explicit future-relative instants (e.g. tomorrow at 14:00 UTC) or a clock fixed at an explicit ISO instant in each Given. Keep positive events after that clock, and test expired or boundary behavior separately as approved. Avoid drifting calendar dates.
+
+Decompose compound requirements. Test every approved operation with a concrete When and observable result, including persistence and effects on related records where specified. Creation alone does not prove management. For restricted actions test approved evidence of identity and control, the authorized outcome, and denial with no state change for another actor or missing/invalid proof. Never invent permissions, destructive operations, credentials or sign-in products. Flag missing policy for client clarification.
+Use remove_acceptance to replace stale or contradictory scenarios by exact value. Explicitly clear invalid dependencies. Keep all unrelated prior fixes, tests and traces.

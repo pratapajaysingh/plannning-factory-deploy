@@ -1,0 +1,8 @@
+# Core loop areas applied to every project type, asked before budget, date, or approver.
+name: core_loop
+areas:
+  - { id: core_input, title: User inputs and choices, blocking: true, impact: 4, keywords: [input fields, form fields, user enters] }
+  - { id: core_data_source, title: Where content or data comes from, blocking: true, impact: 4, keywords: [curated database, user-submitted, third-party api, external feed] }
+  - { id: core_processing, title: Core processing and rules, blocking: true, impact: 4, keywords: [formula, calculation rule, algorithm, rounding rule] }
+  - { id: core_output, title: Output shown to the user, blocking: true, impact: 4, keywords: [output format, display layout, step-by-step view] }
+  - { id: core_edge_cases, title: Edge cases and invalid inputs, blocking: true, impact: 3, keywords: [edge case, empty state, invalid input, zero value, error handling] }

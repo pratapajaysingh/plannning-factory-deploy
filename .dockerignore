@@ -1,0 +1,15 @@
+**/node_modules
+**/.venv
+**/.next
+.git
+.tools
+data
+.env
+**/.env*
+**/.next*
+**/test-results
+**/playwright-report
+**/__pycache__
+**/.pytest_cache
+docs
+*.log

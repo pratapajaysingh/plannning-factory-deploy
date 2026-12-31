@@ -1,0 +1,3693 @@
+{
+  "run_id": "9194d21b6bdb",
+  "tables": {
+    "runs": {
+      "columns": [
+        "id",
+        "project_id",
+        "status",
+        "options",
+        "station",
+        "quest",
+        "error",
+        "created_at",
+        "initial_state",
+        "machine_ms",
+        "model_attempts",
+        "reported_tokens",
+        "metered_responses"
+      ],
+      "matching_rows": 1,
+      "qa_records": [
+        {
+          "qa_fields": {
+            "error": "Generation deadline reached. Retry this station.",
+            "initial_state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            },
+            "model_attempts": 41
+          },
+          "record": {
+            "id": "9194d21b6bdb",
+            "project_id": "5903e907616a",
+            "status": "failed",
+            "options": {
+              "research": "auto",
+              "innovation": true,
+              "tech_review": true,
+              "inject": [],
+              "llm_mode": "live"
+            },
+            "station": 24,
+            "quest": {
+              "title": "Check the handoff",
+              "description": "Next: Finish the project",
+              "phase": 7
+            },
+            "error": "Generation deadline reached. Retry this station.",
+            "created_at": "2026-12-31T12:29:06.093+00:00",
+            "initial_state": {
+              "meta": {
+                "state_version": 3,
+                "manifest": "7986dd84da5523cea3b3f75e0fd0fae327f6dccd5fffa3e6bd4fe0827ee58994",
+                "efficient": true,
+                "title": "Build a website for a local bicycle repair service where",
+                "client_name": "",
+                "language": "en",
+                "project_type": "generic",
+                "category": "",
+                "confidence": 0.0,
+                "options": {
+                  "research": "auto",
+                  "innovation": true,
+                  "tech_review": true,
+                  "inject": [],
+                  "llm_mode": "live"
+                },
+                "llm_mode": "live",
+                "sample": false,
+                "usage": {
+                  "tokens": 0,
+                  "cost_usd": 0.0
+                },
+                "pct": 0
+              },
+              "source": {
+                "documents": [
+                  {
+                    "id": "request",
+                    "name": "Request",
+                    "text": "Build a website for a local bicycle repair service where customers can book repairs, check whether their location is within the service area, and track the progress of their repairs. Mechanics should be able to manage repair jobs and update their status."
+                  }
+                ],
+                "map": []
+              },
+              "requirements": [],
+              "glossary": [],
+              "gaps": [],
+              "conflicts": [],
+              "grill": {
+                "log": [],
+                "current": null,
+                "stopped": false,
+                "started": false,
+                "warned": false
+              },
+              "research": {
+                "route": null,
+                "reason": "",
+                "queries": [],
+                "removed": 0,
+                "candidates": [],
+                "competitors": [],
+                "synthesis": null,
+                "stale": false,
+                "batch": 0
+              },
+              "innovation": {
+                "needs": [],
+                "pain_points": [],
+                "ideas": [],
+                "hero_idea": null,
+                "design_directions": [],
+                "originality_report": null,
+                "feedback": []
+              },
+              "decisions": [],
+              "questions": [],
+              "brief": {
+                "version": 0,
+                "markdown": "",
+                "summary": "",
+                "goal": "",
+                "index": {}
+              },
+              "qa": {
+                "retries": {
+                  "originality": 0,
+                  "qa": 0,
+                  "handoff": 0
+                },
+                "issues": [],
+                "checks": [],
+                "handoff": [],
+                "handoff_comment": "",
+                "passed": null,
+                "feedback": {},
+                "next": null
+              },
+              "client_rounds": [],
+              "pending_answers": null,
+              "scope_changed": false,
+              "baseline": null,
+              "prd": null,
+              "slices": [],
+              "changelog": [],
+              "score": null,
+              "crates": {}
+            },
+            "machine_ms": 1680664,
+            "model_attempts": 41,
+            "reported_tokens": 181513,
+            "metered_responses": 38
+          }
+        }
+      ]
+    },
+    "briefs": {
+      "columns": [
+        "id",
+        "project_id",
+        "run_id",
+        "version",
+        "markdown",
+        "changelog",
+        "at"
+      ],
+      "matching_rows": 2,
+      "qa_records": []
+    },
+    "gates": {
+      "columns": [
+        "id",
+        "run_id",
+        "name",
+        "status",
+        "payload",
+        "resolution",
+        "opened_at",
+        "resolved_at",
+        "grant_token"
+      ],
+      "matching_rows": 12,
+      "qa_records": []
+    },
+    "run_events": {
+      "columns": [
+        "id",
+        "run_id",
+        "type",
+        "data",
+        "ts"
+      ],
+      "matching_rows": 518,
+      "qa_records": [
+        {
+          "qa_fields": {
+            "data.error": "Approved revision failed independent QA. Review the latest client decisions."
+          },
+          "record": {
+            "id": 4600,
+            "run_id": "9194d21b6bdb",
+            "type": "station.failed",
+            "data": {
+              "station": 19,
+              "error": "Approved revision failed independent QA. Review the latest client decisions."
+            },
+            "ts": "2026-12-31T12:51:12.836+00:00"
+          }
+        },
+        {
+          "qa_fields": {
+            "data.attempt": 1
+          },
+          "record": {
+            "id": 4656,
+            "run_id": "9194d21b6bdb",
+            "type": "loop.retry",
+            "data": {
+              "loop": "handoff",
+              "attempt": 1,
+              "max": 2,
+              "station": 23,
+              "reason": "Issues implement approved behavior: Correct: Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection., Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected., Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces."
+            },
+            "ts": "2026-12-31T12:59:14.158+00:00"
+          }
+        },
+        {
+          "qa_fields": {
+            "data.attempt": 2
+          },
+          "record": {
+            "id": 4693,
+            "run_id": "9194d21b6bdb",
+            "type": "loop.retry",
+            "data": {
+              "loop": "handoff",
+              "attempt": 2,
+              "max": 2,
+              "station": 23,
+              "reason": "Issues implement approved behavior: Correct: S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions."
+            },
+            "ts": "2026-12-31T13:04:35.008+00:00"
+          }
+        },
+        {
+          "qa_fields": {
+            "data.error": "Generation deadline reached. Retry this station."
+          },
+          "record": {
+            "id": 4768,
+            "run_id": "9194d21b6bdb",
+            "type": "station.failed",
+            "data": {
+              "station": 24,
+              "error": "Generation deadline reached. Retry this station."
+            },
+            "ts": "2026-12-31T13:14:41.280+00:00"
+          }
+        }
+      ]
+    },
+    "state_snapshots": {
+      "columns": [
+        "id",
+        "run_id",
+        "version",
+        "station",
+        "state",
+        "at"
+      ],
+      "matching_rows": 49,
+      "qa_records": [
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 435,
+            "run_id": "9194d21b6bdb",
+            "station": 1
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 436,
+            "run_id": "9194d21b6bdb",
+            "station": 2
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 437,
+            "run_id": "9194d21b6bdb",
+            "station": 3
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 438,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 439,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 440,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 441,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 442,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 443,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 444,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 445,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 446,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 447,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 448,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 449,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 450,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 451,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 452,
+            "run_id": "9194d21b6bdb",
+            "station": 4
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 453,
+            "run_id": "9194d21b6bdb",
+            "station": 5
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 454,
+            "run_id": "9194d21b6bdb",
+            "station": 6
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 455,
+            "run_id": "9194d21b6bdb",
+            "station": 7
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 456,
+            "run_id": "9194d21b6bdb",
+            "station": 8
+          }
+        },
+        {
+          "qa_fields": {
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 457,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 458,
+            "run_id": "9194d21b6bdb",
+            "station": 9
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 459,
+            "run_id": "9194d21b6bdb",
+            "station": 10
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 460,
+            "run_id": "9194d21b6bdb",
+            "station": 11
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 461,
+            "run_id": "9194d21b6bdb",
+            "station": 12
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 462,
+            "run_id": "9194d21b6bdb",
+            "station": 13
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 463,
+            "run_id": "9194d21b6bdb",
+            "station": 14
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 464,
+            "run_id": "9194d21b6bdb",
+            "station": 15
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 465,
+            "run_id": "9194d21b6bdb",
+            "station": 16
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 466,
+            "run_id": "9194d21b6bdb",
+            "station": 17
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": null,
+              "feedback": {},
+              "next": null
+            }
+          },
+          "metadata": {
+            "id": 467,
+            "run_id": "9194d21b6bdb",
+            "station": 18
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82"
+            }
+          },
+          "metadata": {
+            "id": 468,
+            "run_id": "9194d21b6bdb",
+            "station": 19
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82"
+            }
+          },
+          "metadata": {
+            "id": 469,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82"
+            }
+          },
+          "metadata": {
+            "id": 470,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82"
+            }
+          },
+          "metadata": {
+            "id": 471,
+            "run_id": "9194d21b6bdb",
+            "station": 20
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6"
+            }
+          },
+          "metadata": {
+            "id": 472,
+            "run_id": "9194d21b6bdb",
+            "station": 21
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "5a0f1e4437224f1acb8c560d4f643071832278d89cf145570c33516546a70d82",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6"
+            }
+          },
+          "metadata": {
+            "id": 473,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [
+                {
+                  "step": 15,
+                  "message": "Decisions D1-D7 (gaps G1-G7, questions C1-1 to C1-7, answers Q1-Q7) that produced requirements R6-R12 are represented as settled: open_gaps is empty, revision is approved, and R6-R12 have status approved_scope. But R6-R12 each carry has_authority:false and every answer Q1-Q7 carries has_authority:false. Only an explicit answer with authority can settle a PM decision, so these blocking decisions are unresolved despite being marked settled. Affected IDs: R6, R7, R8, R9, R10, R11, R12; G1-G7; D1-D7; C1-1 to C1-7; Q1-Q7."
+                }
+              ],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": false,
+              "feedback": {
+                "15": [
+                  "Decisions D1-D7 (gaps G1-G7, questions C1-1 to C1-7, answers Q1-Q7) that produced requirements R6-R12 are represented as settled: open_gaps is empty, revision is approved, and R6-R12 have status approved_scope. But R6-R12 each carry has_authority:false and every answer Q1-Q7 carries has_authority:false. Only an explicit answer with authority can settle a PM decision, so these blocking decisions are unresolved despite being marked settled. Affected IDs: R6, R7, R8, R9, R10, R11, R12; G1-G7; D1-D7; C1-1 to C1-7; Q1-Q7."
+                ]
+              },
+              "next": 15,
+              "verified_brief": null,
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "stalled": false,
+              "repair_history": [
+                {
+                  "version": 2,
+                  "issues": [
+                    {
+                      "step": 15,
+                      "message": "Decisions D1-D7 (gaps G1-G7, questions C1-1 to C1-7, answers Q1-Q7) that produced requirements R6-R12 are represented as settled: open_gaps is empty, revision is approved, and R6-R12 have status approved_scope. But R6-R12 each carry has_authority:false and every answer Q1-Q7 carries has_authority:false. Only an explicit answer with authority can settle a PM decision, so these blocking decisions are unresolved despite being marked settled. Affected IDs: R6, R7, R8, R9, R10, R11, R12; G1-G7; D1-D7; C1-1 to C1-7; Q1-Q7."
+                    }
+                  ],
+                  "targets": [
+                    "15"
+                  ],
+                  "dependency": "repair"
+                }
+              ],
+              "previous_failure": [
+                "15:decisions d1-d7 (gaps g1-g7, questions c1-1 to c1-7, answers q1-q7) that produced requirements r6-r12 are represented as settled: open_gaps is empty, revision is approved, and r6-r12 have status approved_scope. but r6-r12 each carry has_authority:false and every answer q1-q7 carries has_authority:false. only an explicit answer with authority can settle a pm decision, so these blocking decisions are unresolved despite being marked settled. affected ids: r6, r7, r8, r9, r10, r11, r12; g1-g7; d1-d7; c1-1 to c1-7; q1-q7."
+              ]
+            }
+          },
+          "metadata": {
+            "id": 474,
+            "run_id": "9194d21b6bdb",
+            "station": 19
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6"
+            }
+          },
+          "metadata": {
+            "id": 475,
+            "run_id": "9194d21b6bdb",
+            "station": 22
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [],
+              "handoff_comment": "",
+              "passed": true,
+              "feedback": {},
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6"
+            }
+          },
+          "metadata": {
+            "id": 476,
+            "run_id": "9194d21b6bdb",
+            "station": 23
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection., Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected., Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "S0 lacks R14 tracing and outside-address blocking, and S5 lacks R13 tracing.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Issues implement approved behavior. Correct: Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection., Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected., Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces."
+                ]
+              },
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection.",
+                "Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected.",
+                "Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces."
+              ],
+              "verified_final": "d1f38e22b8fefb636248949d5852f1230b8704484fb8401a39a40b2ff8b5d7e1"
+            }
+          },
+          "metadata": {
+            "id": 477,
+            "run_id": "9194d21b6bdb",
+            "station": 24
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 1
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection., Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected., Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "S0 lacks R14 tracing and outside-address blocking, and S5 lacks R13 tracing.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Issues implement approved behavior. Correct: Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection., Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected., Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces."
+                ]
+              },
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "Slice S0 does not trace requirement R14 and has no acceptance for checking service area immediately at the start of booking; add R14 to S0 traces and require an immediate coverage result before device or slot selection.",
+                "Slice S0 does not enforce blocking outside addresses during booking as required by R12; add acceptance that a booking with a non-approved postcode is rejected.",
+                "Slice S5 does not trace requirement R13 although its acceptance shows the assigned mechanic and repair stage; add R13 to S5 traces."
+              ],
+              "verified_final": "d1f38e22b8fefb636248949d5852f1230b8704484fb8401a39a40b2ff8b5d7e1"
+            }
+          },
+          "metadata": {
+            "id": 478,
+            "run_id": "9194d21b6bdb",
+            "station": 23
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 1
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "Slice S2 does not implement R13 in substance because its tracking-view acceptance criteria omit the completion percentage that R13 requires.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Issues implement approved behavior. Correct: S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions."
+                ]
+              },
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions."
+              ],
+              "verified_final": "e71ff7054ac1d4e1f125f0abc5da230a49fb5798f2255fd3d1ef874e67d9253c"
+            }
+          },
+          "metadata": {
+            "id": 479,
+            "run_id": "9194d21b6bdb",
+            "station": 24
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 2
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "Slice S2 does not implement R13 in substance because its tracking-view acceptance criteria omit the completion percentage that R13 requires.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Issues implement approved behavior. Correct: S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions."
+                ]
+              },
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "S2/R13: The tracking-view acceptance criteria omit the completion percentage required by R13; add completion percentage to the S2 acceptance assertions."
+              ],
+              "verified_final": "e71ff7054ac1d4e1f125f0abc5da230a49fb5798f2255fd3d1ef874e67d9253c"
+            }
+          },
+          "metadata": {
+            "id": 480,
+            "run_id": "9194d21b6bdb",
+            "station": 23
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 2
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage., Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "Two approved requirements are missing trace coverage: R13 is not linked to any slice, and R14 is not traced in the booking slice, so the tracking enhancement and early postcode eligibility check are not verified.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Issues implement approved behavior. Correct: Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage., Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection."
+                ]
+              },
+              "next": null,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage.",
+                "Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection."
+              ],
+              "verified_final": "990d10ab7a145a6be8a34b9477314caca673f609d07a910bf19f907338416b86"
+            }
+          },
+          "metadata": {
+            "id": 481,
+            "run_id": "9194d21b6bdb",
+            "station": 24
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage., Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "Two approved requirements are missing trace coverage: R13 is not linked to any slice, and R14 is not traced in the booking slice, so the tracking enhancement and early postcode eligibility check are not verified.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Correct the existing backlog without changing approved scope or regenerating unrelated slices. In S2, add R13 to the requirement traces and acceptance criteria covering the assigned mechanic's name, current repair stage, and completion percentage. In S1, add R14 to the traces and verify postcode eligibility at the beginning of booking, before bicycle or time-slot selection. Explicitly reject booking for non-approved postcodes under R12. Preserve automatic mechanic assignment in R10, all existing requirement coverage, and previously corrected acceptance criteria. Verify that every approved requirement R1–R14 has trace coverage and matching acceptance criteria before returning the backlog for approval."
+                ]
+              },
+              "next": 23,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage.",
+                "Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection."
+              ],
+              "verified_final": "990d10ab7a145a6be8a34b9477314caca673f609d07a910bf19f907338416b86",
+              "handoff_override": false
+            }
+          },
+          "metadata": {
+            "id": 482,
+            "run_id": "9194d21b6bdb",
+            "station": null
+          }
+        },
+        {
+          "qa_fields": {
+            "state.research.competitors[0].error": "Robots policy unavailable (HTTP 308)",
+            "state.qa": {
+              "retries": {
+                "originality": 0,
+                "qa": 0,
+                "handoff": 0
+              },
+              "issues": [],
+              "checks": [
+                {
+                  "id": "links",
+                  "label": "Decision links are consistent",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "content",
+                  "label": "Brief has a summary, goal and body",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "quotes",
+                  "label": "Every client quote appears in the source",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "internal",
+                  "label": "Every PM answer links to the grill log",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "reference",
+                  "label": "Research and ideas stay out of confirmed items",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "evidence",
+                  "label": "Every research claim has reachable evidence",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "flows",
+                  "label": "User flows are labeled observed or inferred",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "palette",
+                  "label": "Color values come from the live page styles",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "ideas",
+                  "label": "Every idea links to a need, pain, analogy or hypothesis",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "approval",
+                  "label": "Accepted ideas have an approval record",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                },
+                {
+                  "id": "questions",
+                  "label": "One unique question per decision",
+                  "passed": true,
+                  "detail": "",
+                  "step": 16
+                },
+                {
+                  "id": "glossary",
+                  "label": "Glossary terms are used consistently",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "market",
+                  "label": "No market claims without research",
+                  "passed": true,
+                  "detail": "",
+                  "step": 17
+                },
+                {
+                  "id": "retries",
+                  "label": "No loop ran more than 2 retries",
+                  "passed": true,
+                  "detail": "",
+                  "step": 15
+                }
+              ],
+              "handoff": [
+                {
+                  "id": "coverage",
+                  "label": "Every approved MVP requirement is covered",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dag",
+                  "label": "Dependencies have unique IDs and no loops",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "dangling",
+                  "label": "Dependencies point to real issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "vertical",
+                  "label": "Every issue is an end-to-end slice",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "scope",
+                  "label": "No unapproved ideas or requirements in the issues",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "traces",
+                  "label": "Every issue traces to a requirement",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "acceptance",
+                  "label": "Every issue has Given/When/Then criteria",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "tracer",
+                  "label": "The first issue is a thin end-to-end path",
+                  "passed": true,
+                  "detail": "",
+                  "step": 23
+                },
+                {
+                  "id": "implementation",
+                  "label": "Issues implement approved behavior",
+                  "passed": false,
+                  "detail": "Correct: Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage., Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection.",
+                  "step": 23
+                }
+              ],
+              "handoff_comment": "Two approved requirements are missing trace coverage: R13 is not linked to any slice, and R14 is not traced in the booking slice, so the tracking enhancement and early postcode eligibility check are not verified.",
+              "passed": true,
+              "feedback": {
+                "23": [
+                  "Correct the existing backlog without changing approved scope or regenerating unrelated slices. In S2, add R13 to the requirement traces and acceptance criteria covering the assigned mechanic's name, current repair stage, and completion percentage. In S1, add R14 to the traces and verify postcode eligibility at the beginning of booking, before bicycle or time-slot selection. Explicitly reject booking for non-approved postcodes under R12. Preserve automatic mechanic assignment in R10, all existing requirement coverage, and previously corrected acceptance criteria. Verify that every approved requirement R1–R14 has trace coverage and matching acceptance criteria before returning the backlog for approval."
+                ]
+              },
+              "next": 23,
+              "verified_brief": "da6fd4e4c8da92f8879762ef44431562c66b8b68a40b1ce1d438265ad1826ce5",
+              "archived_revision": "57823e4ee35913840736abaa7f5c027ee55fd2d5050d99b3621502c498e061d6",
+              "implementation_issues": [
+                "Slice S2 does not trace approved requirement R13; add R13 to S2 traces so the tracking view shows the technician name and repair stage.",
+                "Slice S1 does not trace approved requirement R14; add R14 to S1 traces and verify the booking flow checks postcode coverage before device or slot selection."
+              ],
+              "verified_final": "990d10ab7a145a6be8a34b9477314caca673f609d07a910bf19f907338416b86",
+              "handoff_override": false
+            }
+          },
+          "metadata": {
+            "id": 483,
+            "run_id": "9194d21b6bdb",
+            "station": 23
+          }
+        }
+      ]
+    }
+  }
+}
