@@ -375,3 +375,96 @@ def test_parallel_failure_emits_once_and_retries_from_explorer(drive, monkeypatc
     assert d.c.post(f"/api/runs/{d.rid}/retry").status_code == 202
     d.until("gate2")
     assert sum(e["type"] == "station.started" and e["station"] == 9 for e in d.events) == 1
+
+
+
+
+def test_synthesis_groups_repeated_lines_without_losing_evidence(monkeypatch):
+    from copy import deepcopy
+
+    s = state()
+    line = "Export reports and compare drafts. " + "More details. " * 300
+    labels = ["Export reports", "Compare drafts"]
+    products = [
+        dict(
+            name=name,
+            features=labels,
+            flow=[],
+            flow_basis="observed",
+            complaints=[],
+            feature_evidence={label: dict(quote=line, url=f"https://{name}.example") for label in labels},
+            evidence_url=f"https://{name}.example",
+        )
+        for name in ("alpha", "beta")
+    ]
+    s["research"]["competitors"] = products
+    original = deepcopy(products)
+    ask = Mock(return_value=schemas.SynthesisOut(features=[], flow=[], summary="", table_stakes=[]))
+    monkeypatch.setattr(stations, "ask", ask)
+    stations.s10_synthesizer(s, None)
+    payload = ask.call_args.args[3]["competitors"]
+    assert json.dumps(payload).count(line) == len(products)
+    assert [p["name"] for p in payload] == ["alpha", "beta"]
+    for product in payload:
+        assert product["quotes"] == [{"quote": line, "labels": labels}]
+    assert products == original
+    assert s["research"]["synthesis"]["features"] == labels
+
+
+def test_synthesis_timeout_reports_cause_without_retrying_or_leaking_inputs(monkeypatch):
+    monkeypatch.setattr(type(get_settings()), "model_for", lambda *_: "nvidia_nim/test")
+    clock = SimpleNamespace(now=0.0, sleep=Mock())
+    clock.monotonic = lambda: clock.now
+    monkeypatch.setattr(llm, "time", clock)
+
+    def timeout(**kwargs):
+        clock.now += kwargs["timeout"].read
+        raise httpx.ReadTimeout("private provider detail")
+
+    provider = Mock(side_effect=timeout)
+    monkeypatch.setitem(sys.modules, "litellm", SimpleNamespace(completion=provider))
+    logger = Mock()
+    monkeypatch.setattr(llm.structlog, "get_logger", lambda: logger)
+    progress = Mock()
+    monkeypatch.setattr(llm, "report", progress)
+    s = state()
+    s["meta"]["efficient"] = True
+    with pytest.raises(llm.GenerationDeadline):
+        llm.ask(s, "synthesizer", schemas.SynthesisOut, {"competitors": ["private evidence"]})
+    provider.assert_called_once()
+    clock.sleep.assert_not_called()
+    progress.assert_any_call("llm.error", category="timeout", status=None, retry=False, provider_s=120)
+    fields = logger.warning.call_args.kwargs
+    assert fields["agent"] == "synthesizer" and fields["category"] == "timeout"
+    assert fields["generation"] == 1 and fields["elapsed_s"] == 120
+    assert fields["data_chars"] > 0 and "private" not in str(logger.warning.call_args)
+
+
+def test_failed_synthesis_resumes_from_explorer_checkpoint(monkeypatch):
+    from langgraph.checkpoint.sqlite import SqliteSaver
+
+    from factory import graph
+
+    s = state()
+    s["meta"]["options"]["innovation"] = True
+    s["research"]["competitors"] = [
+        dict(name="Alpha", features=["Compare drafts"], flow=[], flow_basis="observed", complaints=[])
+    ]
+    ask = Mock(
+        side_effect=[llm.GenerationDeadline(), schemas.SynthesisOut(features=[], flow=[], summary="", table_stakes=[])]
+    )
+    monkeypatch.setattr(stations, "ask", ask)
+    monkeypatch.setattr(graph, "_begin", Mock(return_value=0))
+    monkeypatch.setattr(graph, "_finish", Mock())
+    monkeypatch.setattr(graph, "trace", SimpleNamespace(get=lambda: {"visit": "test"}))
+    config = {"configurable": {"thread_id": "resume-synthesis"}}
+    with SqliteSaver.from_conn_string(":memory:") as saver:
+        workflow = graph.build_graph(saver)
+        workflow.update_state(config, {"s": s, "explored": []}, as_node="explore_join")
+        with pytest.raises(graph.StationFailure) as error:
+            workflow.invoke(None, config, interrupt_before=["n11"])
+        assert error.value.station == 10 and workflow.get_state(config).next == ("n10",)
+        workflow.invoke(None, config, interrupt_before=["n11"])
+        assert workflow.get_state(config).next == ("n11",)
+        assert [call.args[1] for call in ask.call_args_list] == ["synthesizer", "synthesizer"]
+
