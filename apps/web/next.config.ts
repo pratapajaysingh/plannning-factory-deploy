@@ -1,5 +1,9 @@
+
 import path from "node:path";
 import type { NextConfig } from "next";
+
+// Keep the Strict owner cookie first-party when Vercel and Render are on different sites.
+const proxy = process.env.API_PROXY || (process.env.VERCEL === "1" && process.env.NEXT_PUBLIC_API_BASE_URL);
 
 const config: NextConfig = {
   devIndicators: false,
@@ -7,9 +11,8 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   allowedDevOrigins: ["127.0.0.1"],
-  // `make share` serves the app and its API through one address.
-  rewrites: async () =>
-    process.env.API_PROXY ? [{ source: "/api/:path*", destination: `${process.env.API_PROXY}/api/:path*` }] : [],
+  env: proxy ? { NEXT_PUBLIC_API_BASE_URL: "" } : {},
+  rewrites: async () => (proxy ? [{ source: "/api/:path*", destination: `${proxy}/api/:path*` }] : []),
   turbopack: { root: path.resolve(process.cwd(), "../..") },
 };
 
