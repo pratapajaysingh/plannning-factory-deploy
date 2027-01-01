@@ -3,7 +3,7 @@
 import re
 from typing import Any
 
-from .authority import Grant, _noun, base_resource, grants
+from .authority import Grant, _forms, _noun, base_resource, grants
 from .temporal import overdue_days
 from .temporal import time_errors as time_errors
 
@@ -88,13 +88,51 @@ def operations(text: str) -> set[str]:
     return {name for name, pattern in _OPERATIONS.items() if re.search(rf"\b(?:{pattern})\b", text)}
 
 
+def _clarification_subject(requirement: dict[str, Any], area: str) -> tuple[str, str] | None:
+    """Only use subjects of supported actions, never a whole prefix as a role."""
+    text = requirement["text"].casefold()
+    evidence = [e["quote"].casefold() for e in requirement.get("evidence", [])] or [text]
+    patterns = {"manage": r"manages?|maintains?"}
+    if area == "core_access":
+        patterns.update(_OPERATIONS, read=_READ)
+    for clause in re.split(r"[.;\n]", text):
+        if area == "core_access" and not (_OWNER.search(clause) or _RESTRICTED.search(clause)):
+            continue
+        for grant in grants(clause, patterns):
+            actor = grant.actor
+            # A noun phrase must directly govern this operation in the requirement
+            # and the quoted source. Don't inherit an actor from another clause.
+            if not re.fullmatch(r"[a-z][\w-]*(?: [a-z][\w-]*){0,2}", actor):
+                continue
+            if re.search(r"\b(?:who|which|that|where|when|if|after|before|all|any|to|of|for|a|an|the|and|or)\b", actor):
+                continue
+            role = _forms(actor)
+            subject = re.compile(
+                rf"(?:^|[.,;:]|\b(?:where|that|and|or|while))\s*(?:only )?(?:the |an? )?{role}\s+"
+                rf"(?:(?:can|may|must|should|will|are allowed to)\s+)?(?:only )?(?:{patterns[grant.operation]})\b"
+            )
+            if not subject.search(clause) or not any(
+                subject.search(q) and grant in grants(q, patterns) for q in evidence
+            ):
+                continue
+            return actor, grant.resource
+    return None
+
+
+_RESTRICTED = re.compile(r"\b(?:only|restricted|private|permissions?|authorize[sd]?)\b")
+
+
 def decision_hints(requirements: list[dict[str, Any]]) -> dict[str, list[str]]:
     hints: dict[str, list[str]] = {}
     for r in requirements:
+        if r.get("status") in {"proposed", "assumed"}:
+            continue
         text = r["text"].casefold()
-        if _MANAGE.search(text) or len(operations(text)) > 1:
+        if r.get("area") != "core_lifecycle" and (
+            _clarification_subject(r, "core_lifecycle") or len(operations(text)) > 1
+        ):
             hints.setdefault("lifecycle", []).append(r["id"])
-        if _OWNER.search(text) or re.search(r"\b(?:only|restricted|private|permissions?|authorize[sd]?)\b", text):
+        if r.get("area") != "core_access" and (_OWNER.search(text) or _RESTRICTED.search(text)):
             hints.setdefault("access", []).append(r["id"])
     return hints
 
@@ -102,15 +140,15 @@ def decision_hints(requirements: list[dict[str, Any]]) -> dict[str, list[str]]:
 def unresolved_decisions(requirements: list[dict[str, Any]], existing: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Create targeted gap drafts when material lifecycle or control policy is absent."""
     known = {(g.get("area"), rid) for g in existing for rid in g.get("requirement_ids", ())}
+    known.update((g.get("area"), g["resolved_by"]) for g in existing if g.get("resolved_by"))
     drafts: list[dict[str, Any]] = []
     for requirement in requirements:
-        text = requirement["text"].casefold()
+        if requirement.get("status") in {"proposed", "assumed"}:
+            continue
         rid = requirement["id"]
-        management = grants(text, {"edit": _MANAGE.pattern})
-        grants_found = management or grants(text, _OPERATIONS)
-        actor = grants_found[0].actor if grants_found else "the named actor"
-        resource = grants_found[0].resource if grants_found else "the affected resource"
-        if _MANAGE.search(text) and ("core_lifecycle", rid) not in known:
+        lifecycle = _clarification_subject(requirement, "core_lifecycle")
+        if lifecycle and ("core_lifecycle", rid) not in known:
+            actor, resource = lifecycle
             drafts.append(
                 {
                     "area": "core_lifecycle",
@@ -127,10 +165,9 @@ def unresolved_decisions(requirements: list[dict[str, Any]], existing: list[dict
                     "recommend": "Ask the client to confirm the permitted changes and their observable effects.",
                 }
             )
-        restricted = _OWNER.search(text) or re.search(
-            r"\b(?:only|restricted|private|permissions?|authorize[sd]?)\b", text
-        )
-        if restricted and ("core_access", rid) not in known:
+        access = _clarification_subject(requirement, "core_access")
+        if access and ("core_access", rid) not in known:
+            actor, resource = access
             drafts.append(
                 {
                     "area": "core_access",
@@ -150,7 +187,14 @@ def unresolved_decisions(requirements: list[dict[str, Any]], existing: list[dict
                     ),
                 }
             )
-    return drafts
+    unique = {}
+    for draft in drafts:
+        key = (draft["area"], draft["ask"])
+        if key in unique:
+            unique[key]["requirement_ids"].extend(draft["requirement_ids"])
+        else:
+            unique[key] = draft
+    return list(unique.values())
 
 
 def permitted_text(text: str) -> str:
