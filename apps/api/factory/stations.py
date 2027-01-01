@@ -116,22 +116,32 @@ def _coverage(s: State) -> list[dict[str, Any]]:
 
 
 def s3_gap_analyst(s: State, em: Emitter) -> str:
+    _reconcile_client_answers(s)
+    _refresh_clarifications(s)
     covered = bool(s["grill"].get("failure_quote")) or any(g["area"] == "core_edge_cases" for g in s["gaps"])
     out = ask(
         s, "gap_analyst", schemas.GapOut if covered else schemas.InitialGapOut,
         {"requirements": slim(s["requirements"]), "checklist": _coverage(s), "text": source_text(s),
          "language": s["meta"]["language"], "answers": s["grill"]["log"],
          "decision_hints": acceptance.decision_hints(s["requirements"]),
-         "existing": [{k: g[k] for k in ("title", "area")} for g in s["gaps"]]},
+         "existing": [{k: g.get(k) for k in ("title", "area", "ask", "requirement_ids", "resolved_by")}
+                      for g in s["gaps"]]},
     )  # fmt: skip
     if quote := getattr(out, "failure_quote", None):
         s["grill"]["failure_quote"] = quote
-    seen = {(g["area"], rules.normalize(g["title"])) for g in s["gaps"]}
+
+    def subject(g: State) -> tuple[str, frozenset[str], str]:
+        return g["area"], frozenset(g.get("requirement_ids", [])), rules.normalize(g.get("ask") or g["title"])
+
+    seen = {subject(g) for g in s["gaps"]}
+    for g in s["gaps"]:
+        if g.get("resolved_by"):
+            seen.add(subject({**g, "requirement_ids": [g["resolved_by"]]}))
     added = 0
     for draft in out.gaps:
         if s["meta"]["llm_mode"] == "live" and draft.area in PROJECT_CONTEXT_AREAS and draft.kind == "missing":
             continue
-        if (draft.area, rules.normalize(draft.title)) not in seen:
+        if subject(draft.model_dump()) not in seen:
             if draft.area in {"core_lifecycle", "core_access"}:
                 draft.blocking = True
             # Legacy demo checkpoints may carry nonblocking tensions without source links.
@@ -149,9 +159,10 @@ def s3_gap_analyst(s: State, em: Emitter) -> str:
                         raise rules.RuleViolation("Missing source evidence for conflict.")
                     r["status"] = "conflicting"
                 draft.blocking = True
-            seen.add((draft.area, rules.normalize(draft.title)))
+            seen.add(subject(draft.model_dump()))
             s["gaps"].append(schemas.Gap(id=next_id(s["gaps"], "G"), **draft.model_dump()).model_dump())
             added += 1
+    _refresh_clarifications(s)
     for unresolved in acceptance.unresolved_decisions(s["requirements"], s["gaps"]):
         s["gaps"].append(schemas.Gap(id=next_id(s["gaps"], "G"), **unresolved).model_dump())
         added += 1
@@ -572,14 +583,12 @@ def s10_synthesizer(s: State, em: Emitter) -> str:
         return str(s["research"]["reason"])
     for comp, source in zip(comps, reviewed, strict=True):
         if "feature_evidence" in source:
-            
             # Several labels can match the same full source line. Send it once per product.
             labels_by_quote: dict[str, list[str]] = {}
             for label, record in source["feature_evidence"].items():
                 if label in comp["features"]:
                     labels_by_quote.setdefault(record["quote"], []).append(label)
             comp["quotes"] = [{"quote": quote, "labels": labels} for quote, labels in labels_by_quote.items()]
-
     out = ask(s, "synthesizer", schemas.SynthesisOut, {"competitors": comps, "language": s["meta"]["language"]})
     supported = {c["name"]: set(c["features"]) for c in comps}
     matrix = [
@@ -848,8 +857,129 @@ CLOSING = [
 ]
 
 
-def s15_merger(s: State, em: Emitter) -> str:
+def _refresh_clarifications(s: State) -> None:
+    """Repair old generated wording without removing a blocker or changing its identity."""
+    requirements = {r["id"]: r for r in s["requirements"]}
+    for gap in open_gaps(s):
+        ids = gap.get("requirement_ids", [])
+        if len(ids) != 1 or ids[0] not in requirements:
+            continue
+        ask = gap.get("ask", "")
+        lifecycle = (
+            gap["area"] == "core_lifecycle"
+            and ask.startswith("Which changes may ")
+            and ask.endswith(" after creation, and what happens to related records?")
+        )
+        access = (
+            gap["area"] == "core_access"
+            and ask.startswith("How does ")
+            and ask.endswith(" when proof is missing or belongs to another actor?")
+        )
+        if not (lifecycle or access):
+            continue
+        rid = ids[0]
+        drafts = acceptance.unresolved_decisions([requirements[rid]], [])
+        replacement = next((d for d in drafts if d["area"] == gap["area"]), None)
+        if replacement:
+            for field in ("ask", "title", "why", "recommend"):
+                gap[field] = replacement[field]
+        else:
+            gap.update(
+                title=f"{'Lifecycle' if lifecycle else 'Access'} policy for {rid}",
+                why=f"The role and its authority need clarification for {rid}.",
+                ask=(
+                    f"For {rid}, who can make changes after creation, and how should related records be handled?"
+                    if lifecycle
+                    else f"For {rid}, who can act, how is control verified, and what if verification fails?"
+                ),
+                recommend="Ask the client to specify the policy before implementation.",
+            )
+
+
+def _reconcile_client_answers(s: State) -> None:
+    """Repair interrupted links only for an evidenced settlement, never from mere submission."""
+    if s.get("baseline") or not s["client_rounds"]:
+        return
     rules.restore_client_decisions(s)
+    gaps = {g["id"]: g for g in s["gaps"]}
+    reqs = {r["id"]: r for r in s["requirements"]}
+    records = rules.client_answer_records(s)
+    for packet in s["client_rounds"]:
+        for question in packet["questions"]:
+            d = question.get("decision") or {}
+            gid = question.get("gap_id")
+            source = f"client-{question['id']}"
+            record = records.get(source)
+            if not (
+                gid in gaps
+                and d.get("gap_ids") == [gid]
+                and record
+                and record["respondent"].strip()
+                and record["round"] == packet["round"]
+                and rules.quote_in_source(s, record["answer"], source)
+            ):
+                continue
+            answer = record["answer"].strip()
+            target = reqs.get(d.get("requirement_id"))
+            # A saved decision may still point at the provisional PM record instead
+            # of the distinct requirement created from this exact client response.
+            confirmed = [
+                r
+                for r in s["requirements"]
+                if r["status"] == "client_confirmed"
+                and r.get("from_gap") == gid
+                and rules.is_grounded(s, r)
+                and any(e["source_id"] == source and e["quote"].strip() == answer for e in r["evidence"])
+            ]
+            if len(confirmed) > 1 or d.get("partial_answer"):
+                continue
+            if confirmed:
+                target = confirmed[0]
+            if not target or target.get("from_gap") != gid:
+                continue
+            gap = gaps[gid]
+            if gap.get("resolved_by") not in (None, target["id"]):
+                continue
+            if confirmed:
+                d["requirement_id"] = question["requirement_id"] = target["id"]
+                record["question"]["requirement_id"] = target["id"]
+            if (
+                d.get("settled_by") == source
+                and target["status"] in {"proposed", "assumed"}
+                and not target.get("has_authority")
+            ):
+                target.update(
+                    text=answer,
+                    status="client_confirmed",
+                    has_authority=False,
+                    note=None,
+                    evidence=[{"source_id": source, "quote": answer}],
+                )
+            if not (
+                target["status"] == "client_confirmed"
+                and rules.is_grounded(s, target)
+                and rules.linked_client_answer(target, records) == record
+            ):
+                continue
+            d.update(settled_by=source, recommended=target["text"])
+            gap.update(resolved_by=target["id"], ask_client=False)
+            # Keep superseded PM input in the audit trail, outside the active requirements.
+            for other in list(s["requirements"]):
+                if (
+                    other.get("from_gap") == gid
+                    and other.get("grill_ref")
+                    and not other.get("has_authority")
+                    and other["status"] in {"proposed", "assumed"}
+                    and not any(other["id"] in g.get("requirement_ids", []) for g in s["gaps"])
+                    and not any(a.get("requirement_id") == other["id"] for a in rules.archived_decisions(s))
+                ):
+                    d.setdefault("superseded_proposals", []).append(other)
+                    s["requirements"].remove(other)
+
+
+def s15_merger(s: State, em: Emitter) -> str:
+    _reconcile_client_answers(s)
+    _refresh_clarifications(s)
     unproven = rules.ungrounded(s) + rules.unlinked_internal(s) + rules.misplaced_reference(s)
     approved = {r["id"] for r in s["requirements"] if r["status"] == "approved_scope"}
     unproven = [rid for rid in unproven if rid not in approved]
@@ -955,6 +1085,12 @@ def _question_input(s: State, d: dict[str, Any]) -> dict[str, Any]:
         g = gaps[d["gap_ids"][0]]
         text = " ".join(gaps[gid]["ask"] for gid in d["gap_ids"])
         why = g["why"]
+        for packet in reversed(s["client_rounds"]):
+            prior = next((q for q in packet["questions"] if q.get("gap_id") == g["id"]), None)
+            if prior and (prior.get("decision") or {}).get("partial_answer"):
+                prior_answer = next((a["answer"] for a in packet["answers"] if a["question_id"] == prior["id"]), "")
+                text = f"You said “{prior_answer}”. Please clarify only the remaining part of this question: {text}"
+                break
     elif d["requirement_id"]:
         r = next(r for r in s["requirements"] if r["id"] == d["requirement_id"])
         text = f"We noted this: \u201c{r['text']}\u201d. Is that right?"
@@ -1195,7 +1331,11 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
                 if gap_id := question.get("gap_id"):
                     history.setdefault(gap_id, []).append({"question": question["text"], "answer": answer["answer"]})
         review = []
-        requirements = {r["id"]: r["text"] for r in s["requirements"]}
+        requirements = {
+            r["id"]: r["text"]
+            for r in s["requirements"]
+            if r["status"] in schemas.CONFIRMED and (r["status"] != "internally_confirmed" or r.get("has_authority"))
+        }
         gap_areas = {g["id"]: g["area"] for g in s["gaps"]} if s["meta"]["llm_mode"] == "mock" else {}
         for answer in answers:
             question = questions[answer["question_id"]]
@@ -1205,6 +1345,7 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
                     **answer,
                     "question": question["text"],
                     "title": decision["title"],
+                    "options": question.get("options", []),
                     "prior_requirement": requirements.get(decision["requirement_id"]),
                     "prior_answers": history.get(question.get("gap_id"), []),
                     **({"gap_area": gap_areas[question["gap_id"]]} if question.get("gap_id") in gap_areas else {}),
@@ -1224,7 +1365,19 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
         s["source"]["documents"].append(
             {"id": doc_id, "name": f"{who}, round {rnd}", "text": f"{q['text']}\n{verbatim}"}
         )
-        if not m or not m.resolves or not m.requirement.strip():
+        if not m or not who.strip() or archived[q["id"]]["gap_ids"] != ([q["gap_id"]] if q.get("gap_id") else []):
+            continue
+        if not m.resolves or not m.requirement.strip():
+            # Record partial input against the still-open proposal without confirming the PM's guess.
+            for r in s["requirements"]:
+                if (
+                    r["id"] == archived[q["id"]].get("requirement_id")
+                    and r.get("from_gap") == q.get("gap_id")
+                    and r["status"] == "proposed"
+                    and not r.get("has_authority")
+                ):
+                    r["note"] = f"Client response (decision still open): {exact}"
+                    archived[q["id"]]["partial_answer"] = doc_id
             continue
         d = decisions[q["decision_id"]]
         opts = q.get("options") or []
@@ -1253,7 +1406,21 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
                 )
             )
             if not agreed:
-                target["text"] = m.requirement if s["meta"]["llm_mode"] == "live" or not d["requirement_id"] else exact
+                # An unauthorized recommendation cannot override the client's correction.
+                if (
+                    target.get("grill_ref")
+                    and not target.get("has_authority")
+                    and d["gap_ids"]
+                    and (
+                        not history.get(q.get("gap_id"))
+                        or rules.normalize(m.requirement) == rules.normalize(target["text"])
+                    )
+                ):
+                    target["text"] = exact
+                else:
+                    target["text"] = (
+                        m.requirement if s["meta"]["llm_mode"] == "live" or not d["requirement_id"] else exact
+                    )
             target.update(status="client_confirmed", evidence=evidence, note=None, has_authority=False)
         else:
             kind = "constraint" if area in ("budget", "deadline") or not d["gap_ids"] else "feature"
@@ -1264,7 +1431,7 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
             add_requirement(s, target)
         for g in s["gaps"]:
             if g["id"] in d["gap_ids"]:
-                g["resolved_by"] = target["id"]
+                g.update(resolved_by=target["id"], ask_client=False)
         for r in candidates:
             if r is not target and r["status"] == "proposed":
                 r.update(status="assumed", note="Earlier proposal. The client response resolved the gap separately.")
@@ -1291,6 +1458,8 @@ def s20_answer_integrator(s: State, em: Emitter) -> str:
          "idea_decisions": data["idea_decisions"], "scope_changed": scope_changed}
     )  # fmt: skip
     s["scope_changed"], s["pending_answers"], s["questions"] = scope_changed, None, []
+    s["decisions"] = []
+    _reconcile_client_answers(s)
     return f"Matched {plural(settled, 'answer')} to open points."
 
 
